@@ -10,33 +10,43 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiPublicRunSchedulerRouteImport } from './routes/api/public/run-scheduler'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicRunSchedulerRoute = ApiPublicRunSchedulerRouteImport.update({
+  id: '/api/public/run-scheduler',
+  path: '/api/public/run-scheduler',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/public/run-scheduler': typeof ApiPublicRunSchedulerRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/public/run-scheduler': typeof ApiPublicRunSchedulerRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/public/run-scheduler': typeof ApiPublicRunSchedulerRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/api/public/run-scheduler'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/api/public/run-scheduler'
+  id: '__root__' | '/' | '/api/public/run-scheduler'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiPublicRunSchedulerRoute: typeof ApiPublicRunSchedulerRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +58,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/run-scheduler': {
+      id: '/api/public/run-scheduler'
+      path: '/api/public/run-scheduler'
+      fullPath: '/api/public/run-scheduler'
+      preLoaderRoute: typeof ApiPublicRunSchedulerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiPublicRunSchedulerRoute: ApiPublicRunSchedulerRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
