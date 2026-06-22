@@ -14,16 +14,179 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      posts: {
+        Row: {
+          char_count: number | null
+          created_at: string
+          error: string | null
+          id: string
+          position: number
+          posted_tweet_id: string | null
+          posted_url: string | null
+          refined_text: string | null
+          run_id: string | null
+          scheduled_at: string | null
+          source_image: string | null
+          source_score: number | null
+          source_summary: string | null
+          source_title: string | null
+          source_url: string | null
+          status: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          char_count?: number | null
+          created_at?: string
+          error?: string | null
+          id?: string
+          position?: number
+          posted_tweet_id?: string | null
+          posted_url?: string | null
+          refined_text?: string | null
+          run_id?: string | null
+          scheduled_at?: string | null
+          source_image?: string | null
+          source_score?: number | null
+          source_summary?: string | null
+          source_title?: string | null
+          source_url?: string | null
+          status?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          char_count?: number | null
+          created_at?: string
+          error?: string | null
+          id?: string
+          position?: number
+          posted_tweet_id?: string | null
+          posted_url?: string | null
+          refined_text?: string | null
+          run_id?: string | null
+          scheduled_at?: string | null
+          source_image?: string | null
+          source_score?: number | null
+          source_summary?: string | null
+          source_title?: string | null
+          source_url?: string | null
+          status?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "posts_run_id_fkey"
+            columns: ["run_id"]
+            isOneToOne: false
+            referencedRelation: "runs"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      runs: {
+        Row: {
+          created_at: string
+          feeds_used: Json | null
+          id: string
+          label: string | null
+          status: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          feeds_used?: Json | null
+          id?: string
+          label?: string | null
+          status?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          feeds_used?: Json | null
+          id?: string
+          label?: string | null
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      settings: {
+        Row: {
+          created_at: string
+          feeds: Json
+          jitter_min: number
+          keyword_filter: string
+          max_results: number
+          n8n_post_webhook_url: string | null
+          rewrite_prompt: string
+          stagger_min: number
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          feeds?: Json
+          jitter_min?: number
+          keyword_filter?: string
+          max_results?: number
+          n8n_post_webhook_url?: string | null
+          rewrite_prompt?: string
+          stagger_min?: number
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          feeds?: Json
+          jitter_min?: number
+          keyword_filter?: string
+          max_results?: number
+          n8n_post_webhook_url?: string | null
+          rewrite_prompt?: string
+          stagger_min?: number
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "app_admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +313,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["app_admin"],
+    },
   },
 } as const
